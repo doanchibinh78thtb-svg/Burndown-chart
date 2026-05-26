@@ -1,0 +1,30 @@
+modules:
+  jira:projectPage:
+    - key: newapp-hello-world-project-page
+      resource: main
+      resolver:
+        function: resolver
+      title: Neww App Dashboard 4.4  # <-- Tên hiển thị độc quyền trên Sidebar Jira
+      layout: native
+      pages:
+        - title: Overview
+          route: overview
+        - title: Burndown Chart
+          route: burndown
+        - title: Issues
+          route: issues
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: static/hello-world/build
+permissions:                  # <-- Thêm quyền để gọi API bảo mật không bị lỗi
+  scopes:
+    - read:jira-work
+app:
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/3e6f458d-f0f5-420d-b771-a21ee1dd8f69
